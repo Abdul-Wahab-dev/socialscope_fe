@@ -1,5 +1,5 @@
-export type PaymentPurpose = 'creator_registration' | 'search_credits';
-export type PaymentStatus = 'pending' | 'succeeded' | 'failed' | 'cancelled';
+export type PaymentPurpose = "creator_registration" | "search_credits";
+export type PaymentStatus = "pending" | "succeeded" | "failed" | "cancelled";
 
 export interface Payment {
   id: string;
@@ -9,7 +9,10 @@ export interface Payment {
   currency: string;
   credits: number;
   packageId: string | null;
-  provider: 'stripe' | 'mock' | 'founding';
+
+  // Keep Stripe for historical records; Paddle is the new provider.
+  provider: "stripe" | "paddle" | "mock" | "founding";
+
   paidAt: string | null;
   createdAt: string;
 }
@@ -36,8 +39,11 @@ export interface PublicConfig {
   searchCreditPackages: SearchCreditPackage[];
   platforms: string[];
   deliverableTypes: string[];
-  paymentsMode: 'mock' | 'stripe';
-  socialMode: 'mock' | 'live';
+
+  // "stripe" is retained for compatibility during rollout if needed.
+  paymentsMode: "mock" | "stripe" | "paddle";
+
+  socialMode: "mock" | "live";
 }
 
 export interface PublicStats {

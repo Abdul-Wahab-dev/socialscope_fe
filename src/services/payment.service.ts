@@ -15,6 +15,8 @@ export async function createCheckout(
       "/payments/checkout",
       payload
     );
+
+    console.log("createCheckout result:", data.data);
     return data.data;
   } catch (error) {
     throw toAppError(error, "Could not start checkout");
@@ -35,18 +37,20 @@ export async function getPayment(id: string): Promise<Payment> {
     const { data } = await apiClient.get<ApiSuccess<Payment>>(
       `/payments/${id}`
     );
+
     return data.data;
   } catch (error) {
     throw toAppError(error, "Could not load payment");
   }
 }
 
-/** Dev/test mode only (backend without Stripe keys). */
+/** Development/test mode only; the backend rejects this in live payment mode. */
 export async function confirmMockPayment(id: string): Promise<Payment> {
   try {
     const { data } = await apiClient.post<ApiSuccess<Payment>>(
       `/payments/${id}/mock-confirm`
     );
+
     return data.data;
   } catch (error) {
     throw toAppError(error, "Could not confirm test payment");

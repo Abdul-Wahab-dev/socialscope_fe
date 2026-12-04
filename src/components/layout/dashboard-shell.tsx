@@ -27,7 +27,6 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     refetchInterval: 30_000,
   });
 
-  console.log(user, "dashboard shell is called");
   // Client-side guard (the proxy handles the first request; this covers expired sessions)
   useEffect(() => {
     // if (!isLoading && !user) router.replace(`${routes.login}?next=${encodeURIComponent(pathname)}`);
